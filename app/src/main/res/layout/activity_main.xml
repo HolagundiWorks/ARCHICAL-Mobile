@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/carbon_100"
+    android:orientation="vertical"
+    android:paddingLeft="16dp"
+    android:paddingTop="12dp"
+    android:paddingRight="16dp"
+    android:paddingBottom="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingBottom="8dp">
+
+        <View
+            android:layout_width="4dp"
+            android:layout_height="40dp"
+            android:background="@color/accent" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/brand"
+                android:textColor="@color/carbon_10"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/subtitle"
+                android:textColor="@color/carbon_30"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/resultKind"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:background="@drawable/bg_kind"
+            android:gravity="center"
+            android:minWidth="112dp"
+            android:paddingLeft="12dp"
+            android:paddingRight="12dp"
+            android:text="@string/running_length"
+            android:textColor="@color/carbon_100"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/expression"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="start"
+        android:gravity="end"
+        android:maxLines="2"
+        android:minHeight="32dp"
+        android:textColor="@color/carbon_30"
+        android:textSize="14sp" />
+
+    <TextView
+        android:id="@+id/display"
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:ellipsize="start"
+        android:gravity="end|center_vertical"
+        android:maxLines="1"
+        android:text="0"
+        android:textColor="@color/carbon_10"
+        android:textSize="34sp" />
+
+    <GridLayout
+        android:id="@+id/resultsGrid"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginBottom="8dp"
+        android:layout_weight="0.78"
+        android:columnCount="2"
+        android:rowCount="3">
+
+        <LinearLayout android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_result_cell" android:gravity="center" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="METRES" android:textColor="@color/carbon_30" android:textSize="11sp" />
+            <TextView android:id="@+id/unitM" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.00" android:textColor="@color/carbon_10" android:textSize="20sp" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_result_cell" android:gravity="center" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="FEET" android:textColor="@color/carbon_30" android:textSize="11sp" />
+            <TextView android:id="@+id/unitF" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.00" android:textColor="@color/carbon_10" android:textSize="20sp" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_result_cell" android:gravity="center" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SQUARE METRES" android:textColor="@color/carbon_30" android:textSize="11sp" />
+            <TextView android:id="@+id/unitM2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.00" android:textColor="@color/carbon_10" android:textSize="20sp" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_result_cell" android:gravity="center" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SQUARE FEET" android:textColor="@color/carbon_30" android:textSize="11sp" />
+            <TextView android:id="@+id/unitF2" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.00" android:textColor="@color/carbon_10" android:textSize="20sp" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_result_cell" android:gravity="center" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CUBIC METRES" android:textColor="@color/carbon_30" android:textSize="11sp" />
+            <TextView android:id="@+id/unitM3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.00" android:textColor="@color/carbon_10" android:textSize="20sp" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:background="@drawable/bg_result_cell" android:gravity="center" android:orientation="vertical">
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CUBIC FEET" android:textColor="@color/carbon_30" android:textSize="11sp" />
+            <TextView android:id="@+id/unitF3" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.00" android:textColor="@color/carbon_10" android:textSize="20sp" />
+        </LinearLayout>
+    </GridLayout>
+
+    <GridLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1.55"
+        android:columnCount="4"
+        android:rowCount="6">
+
+        <TextView style="@style/Calc.Key.Operation" android:id="@+id/keyClear" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:contentDescription="@string/clear" android:text="C" />
+        <TextView style="@style/Calc.Key.Operation" android:id="@+id/keyDelete" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:contentDescription="@string/delete" android:text="DEL" android:textSize="15sp" />
+        <TextView style="@style/Calc.Key.Operation" android:id="@+id/keyLeftParen" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:text="(" />
+        <TextView style="@style/Calc.Key.Operation" android:id="@+id/keyRightParen" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:text=")" />
+
+        <TextView style="@style/Calc.Key" android:id="@+id/key7" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:text="7" />
+        <TextView style="@style/Calc.Key" android:id="@+id/key8" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:text="8" />
+        <TextView style="@style/Calc.Key" android:id="@+id/key9" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:text="9" />
+        <TextView style="@style/Calc.Key.Operation" android:id="@+id/keyDivide" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:text="÷" />
+
+        <TextView style="@style/Calc.Key" android:id="@+id/key4" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:text="4" />
+        <TextView style="@style/Calc.Key" android:id="@+id/key5" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:text="5" />
+        <TextView style="@style/Calc.Key" android:id="@+id/key6" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:text="6" />
+        <TextView style="@style/Calc.Key.Operation" android:id="@+id/keyMultiply" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:text="×" />
+
+        <TextView style="@style/Calc.Key" android:id="@+id/key1" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:text="1" />
+        <TextView style="@style/Calc.Key" android:id="@+id/key2" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:text="2" />
+        <TextView style="@style/Calc.Key" android:id="@+id/key3" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:text="3" />
+        <TextView style="@style/Calc.Key.Operation" android:id="@+id/keySubtract" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:text="−" />
+
+        <TextView style="@style/Calc.Key" android:id="@+id/key0" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:text="0" />
+        <TextView style="@style/Calc.Key" android:id="@+id/keyDot" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:text="." />
+        <TextView style="@style/Calc.Key.Operation" android:id="@+id/keyAdd" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:text="+" />
+        <TextView style="@style/Calc.Key.Equal" android:id="@+id/keyEqual" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnWeight="1" android:layout_rowWeight="1" android:text="=" />
+
+        <TextView style="@style/Calc.Key.Operation" android:id="@+id/keyFeet" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnSpan="2" android:layout_columnWeight="2" android:layout_rowWeight="1" android:contentDescription="@string/feet" android:text="FEET  ′" android:textSize="15sp" />
+        <TextView style="@style/Calc.Key.Operation" android:id="@+id/keyInch" android:layout_width="0dp" android:layout_height="0dp" android:layout_columnSpan="2" android:layout_columnWeight="2" android:layout_rowWeight="1" android:contentDescription="@string/inch" android:text="INCH  ″" android:textSize="15sp" />
+    </GridLayout>
+</LinearLayout>
+

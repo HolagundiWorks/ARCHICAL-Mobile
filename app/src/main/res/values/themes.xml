@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ArchitectCalculator" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowBackground">@color/carbon_100</item>
+        <item name="android:colorBackground">@color/carbon_100</item>
+        <item name="android:navigationBarColor">@color/carbon_100</item>
+        <item name="android:statusBarColor">@color/carbon_100</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:textColorPrimary">@color/carbon_10</item>
+        <item name="android:textColorSecondary">@color/carbon_30</item>
+        <item name="colorAccent">@color/accent</item>
+    </style>
+
+    <style name="Calc" />
+
+    <style name="Calc.Key">
+        <item name="android:background">@drawable/bg_key</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/carbon_10</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:minHeight">@dimen/touch</item>
+        <item name="android:layout_margin">2dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="Calc.Key.Operation" parent="Calc.Key">
+        <item name="android:background">@drawable/bg_key_operation</item>
+        <item name="android:textColor">@color/accent</item>
+    </style>
+
+    <style name="Calc.Key.Equal" parent="Calc.Key">
+        <item name="android:background">@drawable/bg_key_equal</item>
+        <item name="android:textColor">@color/carbon_100</item>
+    </style>
+</resources>

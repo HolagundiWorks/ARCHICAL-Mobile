@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="grid">8dp</dimen>
+    <dimen name="space_2">16dp</dimen>
+    <dimen name="space_3">24dp</dimen>
+    <dimen name="touch">56dp</dimen>
+    <dimen name="type_label">12sp</dimen>
+    <dimen name="type_body">16sp</dimen>
+    <dimen name="type_result">22sp</dimen>
+    <dimen name="type_display">34sp</dimen>
+</resources>
+

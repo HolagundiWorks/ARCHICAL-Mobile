@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Architect Calculator</string>
+    <string name="brand">ARCHITECT CALCULATOR</string>
+    <string name="subtitle">Length · Area · Volume</string>
+    <string name="running_length">RUNNING LENGTH</string>
+    <string name="area">AREA</string>
+    <string name="volume">VOLUME</string>
+    <string name="clear">Clear</string>
+    <string name="delete">Delete</string>
+    <string name="feet">feet</string>
+    <string name="inch">inch</string>
+</resources>
+

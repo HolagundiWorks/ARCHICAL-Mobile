@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="carbon_100">#161616</color>
+    <color name="carbon_90">#262626</color>
+    <color name="carbon_80">#393939</color>
+    <color name="carbon_70">#525252</color>
+    <color name="carbon_30">#C6C6C6</color>
+    <color name="carbon_10">#F4F4F4</color>
+    <color name="accent">#C96F45</color>
+    <color name="accent_pressed">#A95634</color>
+    <color name="transparent">#00000000</color>
+</resources>
+
