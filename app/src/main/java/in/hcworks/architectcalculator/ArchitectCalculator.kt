@@ -40,12 +40,13 @@ class ArchitectCalculator {
         return pretty(raw)
     }
 
-    fun kind(): MeasureKind = evaluatedKind ?: measure(raw.ifBlank { "0" }).kind
+    fun kind(): MeasureKind = evaluatedKind
+        ?: runCatching { measure(raw.ifBlank { "0" }).kind }.getOrDefault(MeasureKind.LENGTH)
 
     fun expressionSummary(): String {
         val source = lastExpression.ifBlank { raw }
         if (source.isBlank()) return ""
-        val result = measure(source)
+        val result = runCatching { measure(source) }.getOrNull() ?: return ""
         return "${formatExpression(source, result)}  →  ${resultLabel(result)}"
     }
 

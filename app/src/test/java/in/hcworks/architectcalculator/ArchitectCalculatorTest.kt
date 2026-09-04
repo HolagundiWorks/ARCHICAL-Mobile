@@ -39,4 +39,44 @@ class ArchitectCalculatorTest {
         calculator.evaluate()
         assertEquals("12.50 ft", calculator.display())
     }
+
+    @Test fun incompleteArchitecturalInputNeverBreaksLivePreview() {
+        val calculator = ArchitectCalculator()
+        val actions = listOf<() -> Unit>(
+            { calculator.appendDigit("1") },
+            { calculator.appendDigit("0") },
+            { calculator.appendFeet() },
+            { calculator.appendDigit("6") },
+            { calculator.appendInches() },
+            { calculator.appendOperator("×") },
+            { calculator.appendDigit("2") },
+            { calculator.appendDigit("0") },
+            { calculator.appendFeet() }
+        )
+
+        actions.forEach { action ->
+            action()
+            calculator.display()
+            calculator.expressionSummary()
+            calculator.kind()
+            calculator.results()
+        }
+
+        calculator.evaluate()
+        assertEquals("210.00 ft²", calculator.display())
+    }
+
+    @Test fun incompleteOperatorsNeverBreakLivePreview() {
+        val calculator = ArchitectCalculator()
+        listOf("-", "(", "1", "+").forEach { input ->
+            when (input) {
+                "-", "+" -> calculator.appendOperator(input)
+                "(" -> calculator.appendParenthesis(input)
+                else -> calculator.appendDigit(input)
+            }
+            calculator.expressionSummary()
+            calculator.kind()
+            calculator.results()
+        }
+    }
 }
