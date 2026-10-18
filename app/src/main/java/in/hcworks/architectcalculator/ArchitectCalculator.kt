@@ -62,7 +62,9 @@ class ArchitectCalculator {
     }
 
     fun appendOperator(value: String) {
+        lastExpression = ""
         evaluatedKind = null
+        evaluatedImperial = false
         val op = if (value == "×" || value == "*") "x" else if (value == "÷") "/" else value
         if (raw.isEmpty()) {
             if (op == "-") raw = "-"
@@ -134,7 +136,7 @@ class ArchitectCalculator {
         return when {
             metres.size >= 3 -> {
                 val square = metres[0] * metres[1]
-                Measure(metres[0], square, square * metres[2], MeasureKind.VOLUME, imperial)
+                Measure(metres[0], square, metres.reduce(Double::times), MeasureKind.VOLUME, imperial)
             }
             metres.size == 2 -> {
                 val square = metres[0] * metres[1]
@@ -144,16 +146,18 @@ class ArchitectCalculator {
         }
     }
 
-    fun restore(raw: String, lastExpression: String) {
+    fun restore(raw: String, lastExpression: String, evaluated: Boolean = lastExpression.isNotBlank()) {
         this.raw = raw
         this.lastExpression = lastExpression
-        evaluatedKind = if (lastExpression.isBlank()) null else runCatching { measure(lastExpression).kind }.getOrNull()
-        evaluatedImperial = lastExpression.contains('\'') || lastExpression.contains('"')
+        evaluatedKind = if (evaluated) runCatching { measure(lastExpression).kind }.getOrNull() else null
+        evaluatedImperial = evaluated && (lastExpression.contains('\'') || lastExpression.contains('"'))
     }
 
     private fun parseLengthToMetres(token: String): Double {
         val metricExpression = imperialToMetres(token)
-        return metricExpression.toDoubleOrNull() ?: CalculatorEngine.eval(metricExpression)
+        val value = metricExpression.toDoubleOrNull() ?: CalculatorEngine.eval(metricExpression)
+        require(value.isFinite()) { "Result is not finite" }
+        return value
     }
 
     private fun imperialToMetres(token: String): String {
