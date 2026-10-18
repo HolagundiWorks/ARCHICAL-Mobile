@@ -14,11 +14,12 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         if (savedInstanceState != null) {
+            justEvaluated = savedInstanceState.getBoolean(STATE_EVALUATED)
             calculator.restore(
                 savedInstanceState.getString(STATE_RAW).orEmpty(),
-                savedInstanceState.getString(STATE_EXPRESSION).orEmpty()
+                savedInstanceState.getString(STATE_EXPRESSION).orEmpty(),
+                justEvaluated
             )
-            justEvaluated = savedInstanceState.getBoolean(STATE_EVALUATED)
         }
         bindKeys()
         render()

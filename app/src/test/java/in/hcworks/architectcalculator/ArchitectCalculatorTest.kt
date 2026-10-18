@@ -27,6 +27,12 @@ class ArchitectCalculatorTest {
         assertEquals(60.0, result.cubicMetres, 0.000001)
     }
 
+    @Test fun includesEveryFactorInVolume() {
+        val result = ArchitectCalculator().measure("2x3x4x5")
+        assertEquals(ArchitectCalculator.MeasureKind.VOLUME, result.kind)
+        assertEquals(120.0, result.cubicMetres, 0.000001)
+    }
+
     @Test fun evaluateKeepsArchitecturalUnit() {
         val calculator = ArchitectCalculator()
         "12'6\"".forEach { character ->
@@ -78,5 +84,34 @@ class ArchitectCalculatorTest {
             calculator.kind()
             calculator.results()
         }
+    }
+
+    @Test fun chainedCalculationUsesCurrentExpression() {
+        val calculator = ArchitectCalculator()
+        calculator.appendDigit("2")
+        calculator.evaluate()
+        calculator.appendOperator("+")
+        calculator.appendDigit("3")
+
+        assertEquals("2.00+3", calculator.raw)
+        assertEquals("2.00 + 3 m  →  5.00 m", calculator.expressionSummary())
+        assertEquals("5.00", calculator.results().metres)
+    }
+
+    @Test fun restoringAnInProgressCalculationDoesNotClearTheNextDigit() {
+        val calculator = ArchitectCalculator()
+        calculator.restore("2.00+", "2", evaluated = false)
+        calculator.appendDigit("3")
+
+        assertEquals("2.00+3", calculator.raw)
+    }
+
+    @Test fun divisionByZeroDoesNotExposeNonFiniteResults() {
+        val calculator = ArchitectCalculator()
+        calculator.restore("1/0", "")
+        calculator.evaluate()
+
+        assertEquals("", calculator.expressionSummary())
+        assertEquals("0.00", calculator.results().metres)
     }
 }

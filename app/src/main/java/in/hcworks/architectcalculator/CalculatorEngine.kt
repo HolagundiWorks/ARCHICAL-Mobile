@@ -26,6 +26,7 @@ object CalculatorEngine {
             val value = expression()
             skipSpaces()
             require(index == source.length) { "Unexpected input" }
+            require(value.isFinite()) { "Result is not finite" }
             return value
         }
 
@@ -42,21 +43,21 @@ object CalculatorEngine {
         }
 
         private fun term(): Double {
-            var value = power()
+            var value = unary()
             while (true) {
                 skipSpaces()
                 value = when {
-                    take('*') -> value * power()
-                    take('/') -> value / power()
+                    take('*') -> value * unary()
+                    take('/') -> value / unary()
                     else -> return value
                 }
             }
         }
 
         private fun power(): Double {
-            val base = unary()
+            val base = primary()
             skipSpaces()
-            return if (take('^')) base.pow(power()) else base
+            return if (take('^')) base.pow(unary()) else base
         }
 
         private fun unary(): Double {
@@ -64,6 +65,13 @@ object CalculatorEngine {
             return when {
                 take('+') -> unary()
                 take('-') -> -unary()
+                else -> power()
+            }
+        }
+
+        private fun primary(): Double {
+            skipSpaces()
+            return when {
                 take('(') -> expression().also {
                     skipSpaces()
                     require(take(')')) { "Missing parenthesis" }

@@ -20,6 +20,12 @@ Examples:
 
 ## Build
 
+On macOS or Linux:
+
+```sh
+./gradlew testDebugUnitTest assembleDebug
+```
+
 On Windows:
 
 ```powershell
