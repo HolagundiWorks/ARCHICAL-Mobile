@@ -41,3 +41,4 @@ The APK is generated at `app/build/outputs/apk/debug/app-debug.apk`.
 - Developer: Human Centric Works
 - Website: https://hcworks.in
 
+Developed by Holagundi Works · [office@hcworks.in](mailto:office@hcworks.in) · Made in Hosapete 🇮🇳
